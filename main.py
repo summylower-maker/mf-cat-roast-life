@@ -21,6 +21,8 @@ def write_output(text: str) -> Path:
 
 def main() -> int:
     text = read_entry()
+    if not text.strip():
+        raise ValueError("entry.txt is empty, nothing to submit")
     write_output(text)
     return 0
 
